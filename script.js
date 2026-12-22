@@ -73,10 +73,12 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 
 // DEPARTMENT DETAILS
 function openDept(dept) {
+  const panel = document.getElementById('dept-' + dept);
+  if (!panel) return;
   document.getElementById('dept-details-container').style.display = 'block';
   document.querySelectorAll('.dept-details').forEach(d => d.style.display = 'none');
-  document.getElementById('dept-' + dept).style.display = 'block';
-  document.getElementById('dept-' + dept).scrollIntoView({behavior:'smooth'});
+  panel.style.display = 'block';
+  panel.scrollIntoView({behavior:'smooth'});
 }
 function closeDept() {
   document.getElementById('dept-details-container').style.display = 'none';
